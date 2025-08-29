@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: categoryservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: categoryservice
+  template:
+    metadata:
+      labels:
+        app: categoryservice
+    spec:
+      containers:
+      - name: categoryservice
+        image: <AWS_ECR_URI>/categoryservice:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: categoryservice-service
+spec:
+  type: ClusterIP
+  selector:
+    app: categoryservice
+  ports:
+    - port: 80
+      targetPort: 8080

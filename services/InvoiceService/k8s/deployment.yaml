@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoiceservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: invoiceservice
+  template:
+    metadata:
+      labels:
+        app: invoiceservice
+    spec:
+      containers:
+      - name: invoiceservice
+        image: <AWS_ECR_URI>/invoiceservice:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: invoiceservice-service
+spec:
+  type: ClusterIP
+  selector:
+    app: invoiceservice
+  ports:
+    - port: 80
+      targetPort: 8080

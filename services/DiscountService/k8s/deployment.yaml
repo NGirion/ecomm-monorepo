@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: discountservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: discountservice
+  template:
+    metadata:
+      labels:
+        app: discountservice
+    spec:
+      containers:
+      - name: discountservice
+        image: <AWS_ECR_URI>/discountservice:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: discountservice-service
+spec:
+  type: ClusterIP
+  selector:
+    app: discountservice
+  ports:
+    - port: 80
+      targetPort: 8080

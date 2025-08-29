@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gatewayservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gatewayservice
+  template:
+    metadata:
+      labels:
+        app: gatewayservice
+    spec:
+      containers:
+      - name: gatewayservice
+        image: <AWS_ECR_URI>/gatewayservice:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gatewayservice-service
+spec:
+  type: ClusterIP
+  selector:
+    app: gatewayservice
+  ports:
+    - port: 80
+      targetPort: 8080

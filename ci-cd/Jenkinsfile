@@ -1,0 +1,21 @@
+pipeline {
+  agent any
+  stages {
+    stage('Build') {
+      steps {
+        sh 'mvn clean package -DskipTests'
+      }
+    }
+    stage('Docker Build & Push') {
+      steps {
+        sh 'docker build -t <AWS_ECR_URI>/${JOB_NAME}:latest .'
+        sh 'docker push <AWS_ECR_URI>/${JOB_NAME}:latest'
+      }
+    }
+    stage('Deploy to EKS') {
+      steps {
+        sh 'kubectl apply -f k8s/'
+      }
+    }
+  }
+}

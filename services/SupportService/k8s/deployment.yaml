@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: supportservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: supportservice
+  template:
+    metadata:
+      labels:
+        app: supportservice
+    spec:
+      containers:
+      - name: supportservice
+        image: <AWS_ECR_URI>/supportservice:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: supportservice-service
+spec:
+  type: ClusterIP
+  selector:
+    app: supportservice
+  ports:
+    - port: 80
+      targetPort: 8080

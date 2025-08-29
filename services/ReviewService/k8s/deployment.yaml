@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviewservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: reviewservice
+  template:
+    metadata:
+      labels:
+        app: reviewservice
+    spec:
+      containers:
+      - name: reviewservice
+        image: <AWS_ECR_URI>/reviewservice:latest
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: reviewservice-service
+spec:
+  type: ClusterIP
+  selector:
+    app: reviewservice
+  ports:
+    - port: 80
+      targetPort: 8080
